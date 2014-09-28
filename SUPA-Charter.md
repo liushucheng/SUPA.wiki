@@ -20,6 +20,7 @@ SUPA will work on defining vendor-neutral standardized interfaces based on the c
 *   topologies at different levels of abstraction,
 *   the relationships between the abstraction levels
 *   applied service based policy, which is a set of actions and constraints applied on these topologies.
+
 SUPA may also define any mappings to any other network topology data models defined within the IETF.
 
 The main goal of SUPA is to provide service specific models that allow applications to request network services to be created/deleted/modified. 
