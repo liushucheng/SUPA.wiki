@@ -1,63 +1,28 @@
-SUPA (Shared Unified Policy Automation) charter v1.12 
+SUPA (Shared Unified Policy Automation) charter v1.13 
 
 Target Area: Operations and Management
 
 Description of Working Group:
 ============================
-Many network operators are considering programmatic ways, often called software-defined, to configure networks, to shift the balance [of costs?] in their favor. Automating the way to expose a view of the network to applications may provide significant improvements in configuration agility, error detection and uptime for operators. However the real value behind central configuration schemes lies with possible simplification through models provided by such systems to applications and network services running above them (on the so-called northbound side).
+The rapid increase in the amount and type of traffic, along with the increasing complexity of network architectures, make it significantly more challenging for operations and management applications (OAMA) to manage networks and to deploy new services. Two ways to combat this growing complexity are the use of software abstractions to simplify management, and to increase the Programmatic control over the configuration and operation of these networks. The former enables simplified views of the network to be constructed, which hides complex configuration detail and provides a smaller number of standard control points to configure common functions. The latter uses the abstractions and control points of the former to more quickly define and manage network services. This provides significant benefits in design and deployment agility. 
 
-Well-designed models are able to provide a wide range of granularity for various applications and network service needs, from the lower-level physical network to high-level application services. Several organizations outside of the IETF have defined various schemes for the configuration of network devices and specific network controllers, but none of them offer a vendor-neutral standardized way for applications and network services to transmit their needs to network controllers. The SUPA (Shared Unified Policy Automation) working group will work on the definition of such a standardized interface for applications and network services to communicate with network controllers of all types.
+This WG introduces the concepts of multi-level and multi-technology network abstractions to address the current separation between development and deployment operations. Business agility, along with OpEx reduction, cannot be obtained unless it becomes possible to deploy changes as products. 
+Policy-based management is one way to help do this, but better abstractions of network resources and services are needed to achieve these goals. 
 
-In particular, SUPA will focus on service specific models that allow applications to request certain network services to be created/deleted/modified. A network service can for example be a virtual link between two endpoints that uses certain properties, traffic engineering, implementation of IPv6 transition mechanism and their enforcement to users. Each network service can be represented by a service based POLICY model that can model a group of demands (i.e., actions and constraints) that are being initiated by applications that impose similar requirements on the communication network.
+The purpose of the SUPA (Shared Unified Policy Automation) working group is to develop a methodology by which the management and monitoring of network services can be done using standardized policy rules. Three types of YANG data models are envisioned, each at a different level of abstraction:
 
-The terms "UNIFIED" and "SHARED" used in the SUPA abbreviation, relate to the way the service policy model is generated, since it groups, unifies and shares the similar requirements imposed by a bulk of applications. SUPA will provide guidelines for mechanisms that can dynamically and in an interoperable manner, AUTOMATICALLY map services and policies defined on an abstract topology graph down to more detailed network graphs and specific network management and controlling policies.
+  1) model of network at the protocol level
+  2) model of the service that relates the needs of the service to the physical and/or virtual topology used by the service
+  3) model of the policy rules for managing the service
 
-Some IETF working groups such as I2RS (L3 and routing topologies), ALTO (cost maps), and SFC (service chain) have started work relating to the description of various topologies. None of these groups aim at:
-*  offering truly generic topology models for the standard northbound interface
-*  allowing an application to communicate with network boxes, such as network controllers, and NEs, developed by different vendors.
+Using the above three models, the network is first defined as a topology.
+A service is then defined as a graph that uses that topology. A set of policy rules is then defined to manage the service. In this approach, the service data models, as well as the policy model, will be derived from a single information model, ensuring that each can be shared and reused as managed objects. Policy rules will be used to define the operational aspects of both the "southbound" (e.g., controller to network device) and "northbound" (e.g., controller to network application) portions of the service environment. The first example that the working group will focus on will be VPN management.
 
-SUPA will work on defining vendor-neutral standardized interfaces based on the concept of network graph, an entity describing an arbitrary topology of nodes and links at any level of granularity. Such a network graph describes:
-*   topologies at different levels of abstraction,
-*   the relationships between the abstraction levels
-*   applied service based policy, which is a set of actions and constraints applied on these topologies.
 
-SUPA may also define any mappings to any other network topology data models defined within the IETF.
+Work items for this WG include:
 
-The main goal of SUPA is to provide service specific models that allow applications to request network services to be created/deleted/modified. 
-This can be realized by:
-*    modelling multiple topologies at different levels of abstraction using a network graph,
-*    modelling the relationships between the abstraction levels;
-*    transporting model instances using either NETCONF or RESTCONF
+1) A set of Yang models that represent the capabilities of a network within a single administrative domain. This will later be expanded to accommodate multiple administrative domains.
 
-SUPA will ensure that in case any specific NETCONF/RESTCONF protocol requirements are identified, they will be communicated in a timely manner to the NETCONF working group. SUPA will consult with the YANG doctors to ensure that data models follow common practices.
+2) A set of Yang models that map network services to the capabilities of a network.
 
-Work items for SUPA include:
-============================
-1. The definition of a standardized model for a network graph, using YANG. This model may be used to describe topologies at any functional layer, from physical networks to network services.
-
-1. The definition and standardization of a number of basic policy and data models using network graphs. These might include, but are not limited to L3VPNs, traffic engineering, implementation of IPv6 transition mechanisms and their enforcement to users.
-
-1. Provide guidelines for mechanisms that can dynamically and on an interoperable manner, automatically map services and policies defined on an abstract topology graph down to more detailed network graphs and specific network management and controlling policies.
-
-1. Guidelines on how to use NETCONF (or RESTCONF) authentication and authorization mechanisms to achieve protection and isolation.
-
-Deliverables:
-=============
-*   Produce an informational RFC "Problem Statement and Use Cases".
-*   Produce a standards-track RFC that specifies YANG models for a generic multi-layer network graph.
-*   Produce standards-track RFCs that specify extensions for the generic YANG models defined above for network services that manage virtual links, traffic engineering and implementation of IPv6 transition mechanism and their enforcement to users.
-*   Produce an informational RFC that provides the guidelines for mechanisms that can dynamically and on interoperable manner, automatically map services and policies defined on an abstract topology graph down to more detailed network graphs and specific network management and controlling policies.
-*   Produce an informational RFC that provides the guidelines on using NETCONF (or RESTCONF) authentication and authorization mechanisms to achieve security protection and isolation' as an Informational RFC.
-
-Milestones:
-===========
-* Dec 2014  Initial "Problem Statement and Use Cases" WG I-D 
-* Feb 2015  Initial "Multi-layer Network Graph YANG Model" WG I-D 
-* Apr 2015  Initial service specific data model WG I-Ds 
-* May 2015  Initial "Mapping Guidelines" WG I-D 
-* Jun 2015  Submit "Problem Statement and Use Cases" I-D to IESG 
-* Jul 2015  Initial "Authentication and Authorization" WG I-D 
-* Sep 2015  Submit "Multi-layer Network Graph YANG Model" I-D to  IESG 
-* Nov 2015  Submit service specific data model I-Ds to  IESG 
-* Feb 2016  Submit "Mapping Guidelines" I-D to  IESG 
-* Apr 2016  Submit "Authentication and Authorization" I-D to IESG
+3) A set of Yang models that specify how policy rules may control the operational, administrative, and management aspects of a network service.
