@@ -1,4 +1,6 @@
-SUPA (Shared Unified Policy Automation) charter v1.14 
+# SUPA (Shared Unified Policy Automation) charter v1.14 
+
+http://www.ietf.org/mail-archive/web/supa/current/msg00328.html
 
 Target Area: Operations and Management
 
@@ -25,4 +27,3 @@ Work items for this WG include:
 2) A Yang data model that maps network services to the capabilities of a network.
 
 3) A Yang data model that specifies how policy rules may control the operational, administrative, and management aspects of a network service.
-
