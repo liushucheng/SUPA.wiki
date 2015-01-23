@@ -2,19 +2,18 @@ Welcome to the SUPA wiki!
 
 This page shows all the information of SUPA(Shared Unified Policy Automation).
 
-Mailing List
+###Mailing List
 
 supa@ietf.org ; to subscribe https://www.ietf.org/mailman/listinfo/supa
 
-Charter
+###Charter
 
 https://github.com/liushucheng/SUPA/wiki/SUPA-Charter
 
-Draft List
+###Draft List
 
 https://github.com/liushucheng/SUPA/wiki/Draft-List
 
-Meeting Minutes
+###Meeting Minutes
 
 https://github.com/liushucheng/SUPA/wiki/SUPA-online-meeting-minutes
- Add a custom footer
