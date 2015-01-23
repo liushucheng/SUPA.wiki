@@ -1,6 +1,6 @@
 Welcome to the SUPA wiki!
 
-This page shows all the information of SUPA(Shared Unified Policy Automation).
+This page shows everything about SUPA(Shared Unified Policy Automation).
 
 ###Mailing List
 
